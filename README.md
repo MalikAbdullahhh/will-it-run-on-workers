@@ -73,6 +73,6 @@ npm run eval                                    # run the eval against the live 
 
 ## Stack
 
-Cloudflare Workers (TypeScript, static assets, rate-limiting binding), the public npm registry, a plain HTML/CSS/JS front end with GSAP + ScrollTrigger, Lenis and cobe (the globe), all optional: the page works if the CDN doesn't load. The sample projects on the page are made up.
+Cloudflare Workers (TypeScript, static assets, rate-limiting binding), the public npm registry, a plain HTML/CSS/JS front end (light and dark themes, GSAP for the demo animation; the page works without it). The sample projects on the page are made up.
 
 Built by [Abdullah Malik](https://abdullahmalik.work) · [LinkedIn](https://www.linkedin.com/in/abdullahmalik7)
