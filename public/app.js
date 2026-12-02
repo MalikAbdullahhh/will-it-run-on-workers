@@ -286,7 +286,7 @@ async function run() {
   const deps = reports.reduce((a, r) => a + r.deps.length, 0)
   const viaNpm = reports.reduce((a, r) => a + r.deps.filter((d) => d.source === 'registry').length, 0)
   $$('li', logEl).forEach((li) => li.classList.add('done'))
-  log(`${deps} packages in ${reports.length > 1 ? `${reports.length} folders` : '1 package.json'} · ${viaNpm} via npm · ${ms} ms`, 'done')
+  log(`${deps} packages in ${reports.length > 1 ? `${reports.length} folders` : '1 package.json'} · ${viaNpm} via npm · ${ms < 1 ? 'under 1 ms' : `${ms} ms`}`, 'done')
 
   state = { reports, i: 0, filter: 'all', file: 0, source: mode === 'paste' ? pkgEl.value : '', ms }
   renderReport()
@@ -345,7 +345,7 @@ function renderSummary() {
     <span class="verdict-big vchip ${r.verdict}"><i class="dot ${r.verdict}"></i>${LABEL[r.verdict]}</span>
     <h3>${esc(r.summary)}</h3>
     <div class="kind">${esc(r.name)} · ${esc(r.kindLabel)}</div>
-    <div class="meta">${viaNpm} judged from npm manifests · ${state.ms} ms${r.skipped ? ` · ${r.skipped} not checked (lookup limit)` : ''}</div>`
+    <div class="meta">${viaNpm} judged from npm manifests · ${state.ms < 1 ? 'under 1 ms' : `${state.ms} ms`}${r.skipped ? ` · ${r.skipped} not checked (lookup limit)` : ''}</div>`
   const circles = $$('#summary circle[data-len]')
   circles.forEach((c, i) => {
     const len = Number(c.dataset.len), C2 = 2 * Math.PI * R
