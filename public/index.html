@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Will it run on Workers? · Edge readiness scanner for Node apps</title>
+<meta name="description" content="Paste a package.json or a GitHub link. See which dependencies run on Cloudflare Workers, which need setup or a code change, and which can't run, with a deploy plan and a wrangler.jsonc. By Abdullah Malik.">
+<meta name="theme-color" content="#06070B">
+<meta property="og:title" content="Will it run on Workers?">
+<meta property="og:description" content="Paste a package.json. Find out what breaks on Cloudflare Workers before the deploy does.">
+<meta property="og:image" content="https://onworkers.abdullahmalik.work/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2306070B'/><circle cx='16' cy='16' r='8.5' fill='none' stroke='%23FF6B35' stroke-width='2.6'/><path d='M7.5 16h17M16 7.5c3.2 3.6 3.2 13.4 0 17' stroke='%23FF6B35' stroke-width='2' fill='none'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid-lines"></div><div class="grain"></div></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="/"><span class="mark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.4 3.8 3.4 14.2 0 18M12 3c-3.4 3.8-3.4 14.2 0 18"/></svg></span>onworkers</a>
+  <nav class="links">
+    <a href="#scanner">Scanner</a><a href="#evidence">Evidence</a><a href="#method">Method</a>
+    <a href="https://github.com/MalikAbdullahhh/will-it-run-on-workers" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+  <button class="nav-help" id="helpBtn" type="button">How to use</button>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="pulse"></span>Edge readiness scanner for Node apps</span>
+      <h1 class="h-display" id="heroTitle">Will it run on <em>Workers?</em></h1>
+      <p class="lede">Paste a <code>package.json</code>. Every dependency is checked against Cloudflare Workers: what runs, what needs setup, what needs a code change, and what can't run at all. You get the reason, the fix and a deploy plan for each one.</p>
+      <div class="cta-row">
+        <a class="btn primary magnetic" href="#scanner"><span>Scan a project</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button class="btn ghost magnetic" id="heroTry" type="button"><span>Run a sample</span></button>
+      </div>
+      <dl class="hero-stats">
+        <div><dt data-count="45">45</dt><dd>real projects<br>moved to Workers</dd></div>
+        <div><dt><span data-count="15">15</span>/15</dt><dd>package swaps<br>caught up front</dd></div>
+        <div><dt>0</dt><dd>bytes of your<br>code stored</dd></div>
+      </dl>
+    </div>
+    <div class="hero-visual">
+      <div class="globe-wrap" id="globeWrap">
+        <canvas id="globe" width="1200" height="1200" aria-label="A rotating globe of edge locations"></canvas>
+        <div class="globe-glow"></div>
+      </div>
+      <div class="float-chip c1"><i class="dot no"></i>argon2<span>won't run</span></div>
+      <div class="float-chip c2"><i class="dot change"></i>morgan<span>needs a change</span></div>
+      <div class="float-chip c3"><i class="dot setup"></i>express<span>needs setup</span></div>
+      <div class="float-chip c4"><i class="dot ok"></i>jsonwebtoken<span>runs as is</span></div>
+    </div>
+    <a class="scroll-cue" href="#scanner" aria-label="Scroll to the scanner"><span></span></a>
+  </section>
+
+  <!-- SCANNER -->
+  <section class="section" id="scanner">
+    <div class="sec-head reveal">
+      <span class="kicker">01 · Scanner</span>
+      <h2 class="h-sec">Paste it. <em>Watch it get read.</em></h2>
+    </div>
+
+    <div class="console reveal" id="console">
+      <div class="console-bar">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <div class="seg" role="tablist" id="seg">
+          <span class="seg-ind"></span>
+          <button type="button" role="tab" aria-selected="true" data-mode="paste">package.json</button>
+          <button type="button" role="tab" aria-selected="false" data-mode="github">GitHub repo</button>
+        </div>
+        <span class="bar-hint" id="barHint">nothing is stored</span>
+      </div>
+
+      <div class="console-body">
+        <div class="editor" id="editor">
+          <div class="pane" id="pastePane">
+            <div class="code-edit"><div class="gutter" id="gutter" aria-hidden="true"></div><textarea id="pkg" spellcheck="false" autocomplete="off" placeholder='{
+  "name": "my-api",
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongoose": "^8.9.0",
+    "morgan": "^1.10.0",
+    "bcrypt": "^5.1.1"
+  }
+}'></textarea></div>
+          </div>
+          <div class="pane" id="ghPane" hidden>
+            <label class="gh-label" for="gh">Public GitHub repository</label>
+            <div class="gh-input"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><input id="gh" type="text" placeholder="https://github.com/owner/repo" autocomplete="off" spellcheck="false"></div>
+            <p class="gh-note">Reads <code>package.json</code> in the root and in <code>backend/ server/ api/ frontend/ client/ web/ apps/web apps/api</code>. Monorepos come back as one report per folder.</p>
+          </div>
+          <div class="pane annotated" id="annPane" hidden>
+            <div class="ann-head"><span id="annTitle">package.json</span><button type="button" class="mini" id="editBtn">Edit ✎</button></div>
+            <pre id="ann"></pre>
+          </div>
+          <div class="beam" id="beam" aria-hidden="true"></div>
+        </div>
+
+        <aside class="side">
+          <div class="side-block">
+            <div class="side-title">Sample projects <small>dummy data</small></div>
+            <div class="samples" id="samples"></div>
+          </div>
+          <div class="side-block log-block">
+            <div class="side-title">Scan log</div>
+            <ol class="log" id="log"><li class="idle">Waiting for a package.json…</li></ol>
+          </div>
+        </aside>
+      </div>
+
+      <div class="console-foot">
+        <span class="legend-inline"><i class="dot ok"></i>runs as is <i class="dot setup"></i>needs setup <i class="dot change"></i>needs a change <i class="dot no"></i>won't run</span>
+        <button class="btn primary run magnetic" id="runBtn" type="button"><span>Run scan</span><kbd>Ctrl ↵</kbd></button>
+      </div>
+    </div>
+
+    <!-- REPORT -->
+    <div class="report" id="report" hidden>
+      <div class="rtabs" id="rtabs"></div>
+      <div class="report-grid">
+        <div class="summary card spot" id="summary"></div>
+        <div class="details">
+          <div class="filters" id="filters"></div>
+          <div class="deps" id="deps"></div>
+        </div>
+      </div>
+      <div class="plan-grid">
+        <div class="card spot plan"><div class="card-k">Deploy plan</div><ol class="timeline" id="steps"></ol></div>
+        <div class="card files"><div class="card-k">Starter files</div><div class="ftabs" id="ftabs"></div><div class="fview"><button class="mini copy" id="copyBtn" type="button">Copy</button><pre id="fcode"></pre></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVIDENCE -->
+  <section class="section" id="evidence">
+    <div class="sec-head reveal">
+      <span class="kicker">02 · Evidence</span>
+      <h2 class="h-sec">Tested on the <em>45 projects</em> I moved off Vercel.</h2>
+      <p class="sec-lede">37 front ends and 8 Express APIs, moved in November 2026. Every package I had to swap out is recorded in the project's config, so I ran the checker on all of them, as they were before the move, and compared. Project names are replaced with numbers.</p>
+    </div>
+    <div class="bento">
+      <div class="card spot tile t-big reveal"><div class="t-num"><span data-count="15">15</span><small>/15</small></div><div class="t-lab">swaps flagged</div><div class="t-sub" id="strictNote">14 as "needs a change" or "won't run". ioredis as "needs setup": it needs a Redis server.</div></div>
+      <div class="card spot tile reveal"><div class="t-num" data-count="1">1</div><div class="t-lab">false alarm</div><div class="t-sub">in <b data-count="634">634</b> packages: shadcn, a command-line tool sitting in dependencies.</div></div>
+      <div class="card spot tile reveal"><div class="t-num" data-count="4">4</div><div class="t-lab">not scored</div><div class="t-sub">imported, but the deployed code never started them.</div></div>
+      <div class="card tile t-wide reveal"><div class="t-lab">The 8 APIs</div><div class="apis" id="apis"></div></div>
+      <div class="card tile t-wide reveal"><div class="t-lab">28 front ends with a package.json <small>(9 more are plain HTML)</small></div><div class="matrix" id="matrix"></div><div class="tip" id="tip" hidden></div></div>
+      <div class="card tile t-wide caveat reveal"><div class="t-lab">The honest caveat</div><p id="caveat"></p></div>
+    </div>
+  </section>
+
+  <!-- METHOD -->
+  <section class="section method" id="method">
+    <div class="method-grid">
+      <div class="method-sticky">
+        <span class="kicker">03 · Method</span>
+        <h2 class="h-sec">No AI in the loop. <em>Every verdict cites a source.</em></h2>
+        <div class="progress"><span id="mprog"></span></div>
+      </div>
+      <div class="method-steps">
+        <article class="mstep"><span class="mnum">01</span><h3>What kind of project?</h3><p>Static front end, Next.js, a framework with a Cloudflare adapter, or an Express, Koa or Fastify server. In a React site, framer-motion runs in the browser, so it never reaches the Worker and doesn't count.</p></article>
+        <article class="mstep"><span class="mnum">02</span><h3>Written rules</h3><p id="ruleCount">Common packages have a written rule: why, what to do, and where that's written down (Cloudflare's docs, or something I hit myself). A longer list is known to be fine.</p></article>
+        <article class="mstep"><span class="mnum">03</span><h3>The npm manifest, for everything else</h3><p>The things that stop code loading in a Worker are usually visible in the manifest:</p><div class="tags"><span>binding.gyp</span><span>node-gyp-build</span><span>foo-linux-x64 binaries</span><span>os / cpu fields</span><span>install scripts</span><span>blocked dependency</span><span>&gt; 25 MB</span></div></article>
+        <article class="mstep"><span class="mnum">04</span><h3>A plan you can copy</h3><p>Deploy steps for that kind of project, an entry file for Express-style servers, the stand-ins I used for morgan, pino and node-cron, and a wrangler.jsonc.</p></article>
+        <article class="mstep"><span class="mnum">05</span><h3>What it can't see</h3><p>Code that calls child_process or eval() at runtime without saying so in its manifest. A test deploy is still the final word. This tells you what to expect before you start.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIRE -->
+  <section class="section">
+    <div class="hire reveal">
+      <div class="hire-in">
+        <span class="kicker">Who built this</span>
+        <h2 class="h-sec small">Abdullah Malik, <em>full-stack engineer in Lahore.</em></h2>
+        <p>I moved 45 of my own projects from Vercel to Cloudflare Workers, and I build apps on Workers, D1 and Workers AI. Need an app moved off Vercel or a VPS, or built on the edge from day one?</p>
+        <div class="cta-row">
+          <a class="btn primary magnetic" href="https://abdullahmalik.work/contact" target="_blank" rel="noopener"><span>Get in touch</span></a>
+          <a class="btn ghost magnetic" href="https://abdullahmalik.work" target="_blank" rel="noopener"><span>abdullahmalik.work</span></a>
+          <a class="btn ghost magnetic" href="https://www.linkedin.com/in/abdullahmalik7" target="_blank" rel="noopener"><span>LinkedIn</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Runs on Cloudflare Workers · rules checked against Cloudflare's docs, Dec 2026</span>
+  <a href="https://github.com/MalikAbdullahhh/will-it-run-on-workers" target="_blank" rel="noopener">Source on GitHub ↗</a>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="overlay" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle" hidden>
+  <div class="modal">
+    <button class="x" id="introX" type="button" aria-label="Close">×</button>
+    <span class="eyebrow"><span class="pulse"></span>Will it run on Workers?</span>
+    <h2 id="introTitle">Check a Node project <em>before</em> you move it to Cloudflare.</h2>
+    <ol class="msteps">
+      <li><b>Paste your package.json</b>, or switch to "GitHub repo" and paste a public link. Backend and frontend folders are read together.</li>
+      <li><b>Watch each package get a verdict.</b> Red can't run in a Worker, amber needs a small code change, violet needs setup. Each says why and what to do.</li>
+      <li><b>Copy the plan:</b> deploy steps, the entry file, drop-in stand-ins and a wrangler.jsonc.</li>
+    </ol>
+    <p class="mnote">Nothing you paste is stored. It reads public npm manifests; it never runs your code.</p>
+    <div class="cta-row"><button class="btn primary" id="introGo" type="button"><span>Scan my project</span></button><button class="btn ghost" id="introTry" type="button"><span>Run a sample</span></button></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

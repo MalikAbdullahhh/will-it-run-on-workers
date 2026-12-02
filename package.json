@@ -1,0 +1,21 @@
+{
+  "name": "will-it-run-on-workers",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Paste a package.json or a GitHub link: see which dependencies run on Cloudflare Workers, which need setup or a change, and which can't run, with a deploy recipe and wrangler.jsonc.",
+  "author": "Abdullah Malik (https://abdullahmalik.work)",
+  "license": "MIT",
+  "homepage": "https://onworkers.abdullahmalik.work",
+  "repository": { "type": "git", "url": "https://github.com/MalikAbdullahhh/will-it-run-on-workers.git" },
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "eval": "node --network-family-autoselection-attempt-timeout=3000 scripts/eval.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "typescript": "^7.0.2"
+  }
+}
