@@ -418,3 +418,8 @@ kbd { padding: 1px 6px; border-radius: 5px; border: 1px solid var(--line-2); bac
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
 }
+
+/* Credit + more builds (footer) */
+.foot .foot-credit, .foot .more { font-size: 14px; color: var(--text-2); }
+.foot .more { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+.foot .more a:hover, .foot .foot-credit a:hover { color: var(--text); }

@@ -3,13 +3,205 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>onworkers · Check if your Node.js app runs on Cloudflare Workers</title>
-<meta name="description" content="Paste a package.json or a GitHub link. See which dependencies run on Cloudflare Workers, which need setup or a code change, and which can't run, with the fix for each and a deploy plan. Free, nothing stored.">
+<title>Will It Run on Cloudflare Workers? Compatibility Checker</title>
+<meta name="description" content="Free Cloudflare Workers compatibility checker: paste a package.json and see which npm packages run, need setup, need a change or can&#x27;t run, with fixes.">
+<meta name="author" content="Abdullah Malik">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FFFFFF">
-<meta property="og:title" content="onworkers · Will your Node.js app run on Cloudflare Workers?">
-<meta property="og:description" content="Paste a package.json. See what breaks on Cloudflare Workers before the deploy does, with a fix for each package.">
+<link rel="canonical" href="https://onworkers.abdullahmalik.work/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="onworkers">
+<meta property="og:title" content="Will your Node.js app run on Cloudflare Workers?">
+<meta property="og:description" content="Paste a package.json. See what breaks on Cloudflare Workers before the deploy does, with a fix for each package and a deploy plan.">
+<meta property="og:url" content="https://onworkers.abdullahmalik.work/">
 <meta property="og:image" content="https://onworkers.abdullahmalik.work/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Will your Node.js app run on Cloudflare Workers?">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Will your Node.js app run on Cloudflare Workers?">
+<meta name="twitter:description" content="Paste a package.json. See what breaks on Cloudflare Workers before the deploy does, with a fix for each package and a deploy plan.">
+<meta name="twitter:image" content="https://onworkers.abdullahmalik.work/og.png">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://onworkers.abdullahmalik.work/#website",
+   "url": "https://onworkers.abdullahmalik.work/",
+   "name": "onworkers",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://www.fluxwright.co/#organization"
+   },
+   "author": {
+    "@id": "https://abdullahmalik.work/#person"
+   }
+  },
+  {
+   "@type": [
+    "WebApplication",
+    "SoftwareApplication"
+   ],
+   "@id": "https://onworkers.abdullahmalik.work/#app",
+   "name": "onworkers",
+   "url": "https://onworkers.abdullahmalik.work/",
+   "description": "A free Cloudflare Workers compatibility checker: paste a package.json or a GitHub link and get a verdict, reason and fix for every npm package, plus a deploy plan.",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Web",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "isAccessibleForFree": true,
+   "featureList": [
+    "Verdict for every dependency: runs as is, needs setup, needs a change, won't run",
+    "Reason, fix and source (Cloudflare docs, npm manifest or a real migration) for each package",
+    "Reads a pasted package.json or a public GitHub repo, including monorepo folders",
+    "npm manifest check for native code, install scripts, OS/CPU locks and size",
+    "Deploy plan, entry file for Express/Koa/Fastify and a starter wrangler.jsonc",
+    "Nothing stored, no code executed, no AI"
+   ],
+   "keywords": "will it run on Cloudflare Workers, Cloudflare Workers compatibility checker, migrate Node.js to Cloudflare Workers, npm package Workers compatibility, Vercel to Cloudflare Workers migration, nodejs_compat",
+   "image": "https://onworkers.abdullahmalik.work/og.png",
+   "screenshot": "https://onworkers.abdullahmalik.work/og.png",
+   "codeRepository": "https://github.com/MalikAbdullahhh/will-it-run-on-workers",
+   "license": "https://opensource.org/licenses/MIT",
+   "author": {
+    "@id": "https://abdullahmalik.work/#person"
+   },
+   "creator": {
+    "@id": "https://abdullahmalik.work/#person"
+   },
+   "publisher": {
+    "@id": "https://www.fluxwright.co/#organization"
+   }
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://github.com/MalikAbdullahhh/will-it-run-on-workers#code",
+   "name": "onworkers source code",
+   "codeRepository": "https://github.com/MalikAbdullahhh/will-it-run-on-workers",
+   "programmingLanguage": [
+    "TypeScript",
+    "JavaScript"
+   ],
+   "runtimePlatform": "Cloudflare Workers",
+   "license": "https://opensource.org/licenses/MIT",
+   "author": {
+    "@id": "https://abdullahmalik.work/#person"
+   },
+   "targetProduct": {
+    "@id": "https://onworkers.abdullahmalik.work/#app"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://abdullahmalik.work/#person",
+   "name": "Abdullah Malik",
+   "url": "https://abdullahmalik.work",
+   "jobTitle": "Full-stack and AI developer",
+   "sameAs": [
+    "https://github.com/MalikAbdullahhh",
+    "https://www.linkedin.com/in/abdullahmalik7/"
+   ],
+   "worksFor": {
+    "@id": "https://www.fluxwright.co/#organization"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://www.fluxwright.co/#organization",
+   "name": "Fluxwright",
+   "url": "https://www.fluxwright.co",
+   "alternateName": [
+    "Flux Write",
+    "Flux Wright",
+    "FluxWright"
+   ],
+   "sameAs": [
+    "https://www.linkedin.com/company/fluxwright",
+    "https://x.com/fluxwright",
+    "https://github.com/fluxwright",
+    "https://dribbble.com/fluxwright"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://onworkers.abdullahmalik.work/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is onworkers?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "onworkers (\"Will it run on Workers?\") is a Cloudflare Workers compatibility checker built by Abdullah Malik at Fluxwright. It reads a package.json or a public GitHub repo and gives every npm package a verdict: runs as is, needs setup, needs a change, or won't run, each with the reason, the fix and its source. It runs on Cloudflare Workers itself."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which npm packages don't work on Cloudflare Workers?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Native addons such as bcrypt, sharp, canvas and sqlite3 can't load, because Workers run JavaScript and WebAssembly only. Packages that spawn processes or start a headless browser (puppeteer) can't run either. Others need a change: morgan compiles code with new Function(), node-cron never fires (use Cron Triggers), and googleapis is too big to start in time."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I migrate a Node.js app to Cloudflare Workers?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Scan the package.json first, swap the packages marked \"won't run\" or \"needs a change\", then follow the deploy plan: turn on the nodejs_compat flag, add an entry file for Express, Koa or Fastify, move secrets into wrangler, and use D1, Hyperdrive or a hosted Redis for data. Express apps can run unchanged on Workers' node:http."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is my code stored or run?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The scanner reads the package.json text you send, looks up public npm manifests for packages it has no rule for, and sends the report back. Nothing is saved and nothing is executed."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is this an AI tool?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Verdicts come from written rules and facts read from npm manifests, and each one says where it comes from. A language model can't show its source, and a confident wrong answer about a deploy wastes an afternoon."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How accurate is it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On my own migration it flagged all 15 packages I had to swap, with one false alarm in 634 packages. It can't see code that spawns processes or calls eval() at runtime without declaring it, so a test deploy is still the final word."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can it read private repositories?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No, only public GitHub repos. For a private project, paste the package.json instead."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does \"needs setup\" mean?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The package works on Workers once the project is configured: for example the nodejs_compat flag, an entry file for an Express server, a database connection that closes when idle, or secrets added with wrangler."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'><rect width='28' height='28' rx='8' fill='%230B0D12'/><circle cx='8.6' cy='8.5' r='2.2' fill='%2322C55E'/><rect x='12.6' y='7.3' width='8.8' height='2.4' rx='1.2' fill='%23fff'/><circle cx='8.6' cy='14' r='2.2' fill='%23F59E0B'/><rect x='12.6' y='12.8' width='6.6' height='2.4' rx='1.2' fill='%23fff'/><circle cx='8.6' cy='19.5' r='2.2' fill='%23EF4444'/><rect x='12.6' y='18.3' width='7.8' height='2.4' rx='1.2' fill='%23fff'/></svg>">
 <script>try{if(localStorage.getItem('ow-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,7 +234,7 @@
       <div class="hero-copy">
         <a class="badge reveal" href="#results"><span class="badge-tag">Tested</span>on 45 real projects moved from Vercel to Workers <span aria-hidden="true">→</span></a>
         <h1 class="reveal">Will your Node.js app run on Cloudflare&nbsp;Workers?</h1>
-        <p class="lead reveal">Paste your <code>package.json</code>. onworkers checks every dependency and tells you which ones work, which need setup or a code change, and which can't run there. Each one comes with the reason, the fix and a deploy plan you can copy.</p>
+        <p class="lead reveal">onworkers is a free Cloudflare Workers compatibility checker for Node.js projects. Paste your <code>package.json</code>. It checks every dependency and tells you which ones work, which need setup or a code change, and which can't run there. Each one comes with the reason, the fix and a deploy plan you can copy.</p>
         <div class="hero-cta reveal">
           <a class="btn btn-primary btn-lg" href="#scan">Scan your package.json</a>
           <button class="btn btn-ghost btn-lg" id="heroTry" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>Run a sample scan</button>
@@ -253,7 +445,10 @@
         <p class="sec-sub">Something else? <a href="https://abdullahmalik.work/contact" target="_blank" rel="noopener">Ask me directly</a>.</p>
       </div>
       <div class="faq reveal" id="faqList">
-        <details open><summary>Is my code stored or run?</summary><p>No. The scanner reads the package.json text you send, looks up public npm manifests for packages it has no rule for, and sends the report back. Nothing is saved and nothing is executed.</p></details>
+        <details open><summary>What is onworkers?</summary><p>onworkers ("Will it run on Workers?") is a Cloudflare Workers compatibility checker built by Abdullah Malik at Fluxwright. It reads a package.json or a public GitHub repo and gives every npm package a verdict: runs as is, needs setup, needs a change, or won't run, each with the reason, the fix and its source. It runs on Cloudflare Workers itself.</p></details>
+        <details><summary>Which npm packages don't work on Cloudflare Workers?</summary><p>Native addons such as bcrypt, sharp, canvas and sqlite3 can't load, because Workers run JavaScript and WebAssembly only. Packages that spawn processes or start a headless browser (puppeteer) can't run either. Others need a change: morgan compiles code with new Function(), node-cron never fires (use Cron Triggers), and googleapis is too big to start in time.</p></details>
+        <details><summary>How do I migrate a Node.js app to Cloudflare Workers?</summary><p>Scan the package.json first, swap the packages marked "won't run" or "needs a change", then follow the deploy plan: turn on the nodejs_compat flag, add an entry file for Express, Koa or Fastify, move secrets into wrangler, and use D1, Hyperdrive or a hosted Redis for data. Express apps can run unchanged on Workers' node:http.</p></details>
+        <details><summary>Is my code stored or run?</summary><p>No. The scanner reads the package.json text you send, looks up public npm manifests for packages it has no rule for, and sends the report back. Nothing is saved and nothing is executed.</p></details>
         <details><summary>Is this an AI tool?</summary><p>No. Verdicts come from written rules and facts read from npm manifests, and each one says where it comes from. A language model can't show its source, and a confident wrong answer about a deploy wastes an afternoon.</p></details>
         <details><summary>How accurate is it?</summary><p>On my own migration it flagged all 15 packages I had to swap, with one false alarm in 634 packages. It can't see code that spawns processes or calls eval() at runtime without declaring it, so a test deploy is still the final word.</p></details>
         <details><summary>Can it read private repositories?</summary><p>No, only public GitHub repos. For a private project, paste the package.json instead.</p></details>
@@ -289,7 +484,9 @@
   <div class="wrap foot-in">
     <a class="brand" href="#top"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" class="mark-bg"/><circle cx="8.6" cy="8.5" r="2.2" fill="#22C55E"/><rect x="12.6" y="7.3" width="8.8" height="2.4" rx="1.2" class="mark-ln"/><circle cx="8.6" cy="14" r="2.2" fill="#F59E0B"/><rect x="12.6" y="12.8" width="6.6" height="2.4" rx="1.2" class="mark-ln"/><circle cx="8.6" cy="19.5" r="2.2" fill="#EF4444"/><rect x="12.6" y="18.3" width="7.8" height="2.4" rx="1.2" class="mark-ln"/></svg><span>onworkers</span></a>
     <span class="muted">Runs on Cloudflare Workers. Rules checked against Cloudflare's docs, Dec 2026.</span>
-    <span class="foot-links"><a href="https://abdullahmalik.work" target="_blank" rel="noopener">abdullahmalik.work</a><a href="https://github.com/MalikAbdullahhh/will-it-run-on-workers" target="_blank" rel="noopener">Source</a></span>
+    <span class="foot-links"><a href="https://abdullahmalik.work" target="_blank" rel="noopener">abdullahmalik.work</a><a href="https://www.fluxwright.co" target="_blank" rel="noopener">Fluxwright</a><a href="https://github.com/MalikAbdullahhh/will-it-run-on-workers" target="_blank" rel="noopener">Source</a></span>
+    <span class="foot-credit">Built by <a href="https://abdullahmalik.work" target="_blank" rel="noopener">Abdullah Malik</a> at <a href="https://www.fluxwright.co" target="_blank" rel="noopener">Fluxwright</a>.</span>
+    <nav class="more" aria-label="More AI builds"><span>More builds on Workers:</span> <a href="https://breakmyagent.abdullahmalik.work" target="_blank" rel="noopener">Break My Agent (prompt injection demo)</a> · <a href="https://sourcecheck.abdullahmalik.work" target="_blank" rel="noopener">Source Check (AI citation checker)</a> · <a href="https://supportbot.abdullahmalik.work" target="_blank" rel="noopener">Grounded (RAG support bot)</a></nav>
   </div>
 </footer>
 

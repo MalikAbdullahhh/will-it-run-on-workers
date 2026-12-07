@@ -1,6 +1,10 @@
-# Will it run on Workers?
+# Will it run on Cloudflare Workers? A compatibility checker for package.json
 
-**Live:** https://onworkers.abdullahmalik.work
+**Live demo:** https://onworkers.abdullahmalik.work
+
+A free Cloudflare Workers compatibility checker: paste a package.json or a GitHub link and get a verdict, reason and fix for every npm package, plus a deploy plan. Built by [Abdullah Malik](https://abdullahmalik.work) at [Fluxwright](https://www.fluxwright.co).
+
+![Will your Node.js app run on Cloudflare Workers?](public/og.png)
 
 Paste a `package.json` (or a public GitHub link) and every dependency gets a verdict for Cloudflare Workers:
 
@@ -12,6 +16,15 @@ Paste a `package.json` (or a public GitHub link) and every dependency gets a ver
 | won't run | can't run inside a Worker; that job has to move somewhere else |
 
 Each verdict says **why**, **what to do**, and **where the knowledge comes from**: Cloudflare's docs (linked), something I hit in my own migration, well-known package behaviour, or the package's npm manifest. You also get deploy steps for that kind of project, an entry file for Express/Koa/Fastify apps, the stand-ins I used for morgan, pino and node-cron, and a `wrangler.jsonc` to start from.
+
+## Features
+
+- Verdict for every dependency: runs as is, needs setup, needs a change, won't run
+- Reason, fix and source (Cloudflare docs, npm manifest or a real migration) for each package
+- Reads a pasted package.json or a public GitHub repo, including monorepo folders
+- npm manifest check for native code, install scripts, OS/CPU locks and size
+- Deploy plan, entry file for Express/Koa/Fastify and a starter wrangler.jsonc
+- Nothing stored, no code executed, no AI
 
 ## Why I built it
 
@@ -75,4 +88,42 @@ npm run eval                                    # run the eval against the live 
 
 Cloudflare Workers (TypeScript, static assets, rate-limiting binding), the public npm registry, a plain HTML/CSS/JS front end (light and dark themes, GSAP for the demo animation; the page works without it). The sample projects on the page are made up.
 
-Built by [Abdullah Malik](https://abdullahmalik.work) · [LinkedIn](https://www.linkedin.com/in/abdullahmalik7)
+## FAQ
+
+**What is onworkers?**  
+onworkers ("Will it run on Workers?") is a Cloudflare Workers compatibility checker built by Abdullah Malik at Fluxwright. It reads a package.json or a public GitHub repo and gives every npm package a verdict: runs as is, needs setup, needs a change, or won't run, each with the reason, the fix and its source. It runs on Cloudflare Workers itself.
+
+**Which npm packages don't work on Cloudflare Workers?**  
+Native addons such as bcrypt, sharp, canvas and sqlite3 can't load, because Workers run JavaScript and WebAssembly only. Packages that spawn processes or start a headless browser (puppeteer) can't run either. Others need a change: morgan compiles code with new Function(), node-cron never fires (use Cron Triggers), and googleapis is too big to start in time.
+
+**How do I migrate a Node.js app to Cloudflare Workers?**  
+Scan the package.json first, swap the packages marked "won't run" or "needs a change", then follow the deploy plan: turn on the nodejs_compat flag, add an entry file for Express, Koa or Fastify, move secrets into wrangler, and use D1, Hyperdrive or a hosted Redis for data. Express apps can run unchanged on Workers' node:http.
+
+**Is my code stored or run?**  
+No. The scanner reads the package.json text you send, looks up public npm manifests for packages it has no rule for, and sends the report back. Nothing is saved and nothing is executed.
+
+**Is this an AI tool?**  
+No. Verdicts come from written rules and facts read from npm manifests, and each one says where it comes from. A language model can't show its source, and a confident wrong answer about a deploy wastes an afternoon.
+
+**How accurate is it?**  
+On my own migration it flagged all 15 packages I had to swap, with one false alarm in 634 packages. It can't see code that spawns processes or calls eval() at runtime without declaring it, so a test deploy is still the final word.
+
+**Can it read private repositories?**  
+No, only public GitHub repos. For a private project, paste the package.json instead.
+
+**What does "needs setup" mean?**  
+The package works on Workers once the project is configured: for example the nodejs_compat flag, an entry file for an Express server, a database connection that closes when idle, or secrets added with wrangler.
+
+## More AI builds
+
+- [Break My Agent](https://breakmyagent.abdullahmalik.work): prompt injection demo: an AI support agent with a real refund tool, rules in the prompt vs rules in code
+- [Source Check](https://sourcecheck.abdullahmalik.work): AI citation checker: does the page an AI cited actually say that?
+- [Grounded](https://supportbot.abdullahmalik.work): RAG support bot with sources that says "I don't know", with an 80-question eval
+
+## Built by
+
+[Abdullah Malik](https://abdullahmalik.work) · [Fluxwright](https://www.fluxwright.co) · [GitHub](https://github.com/MalikAbdullahhh) · [LinkedIn](https://www.linkedin.com/in/abdullahmalik7/)
+
+## License
+
+MIT
